@@ -15,10 +15,22 @@
 
 **DekuLeaf** est l'appli Android de **WW-Online**, un projet perso qui permet de jouer a *The Legend of Zelda: The Wind Waker* **a deux, en ligne** : chacun voit l'autre naviguer, se battre et avancer dans l'histoire en temps reel.
 
-Ce depot sert a **distribuer les mises a jour** de DekuLeaf (APK + scripts d'installation pour Chromebook). Il ne contient **rien du jeu original** : ni ISO, ni fichiers de Nintendo.
+Ce depot sert a **distribuer WW-Online** : la version **Windows** et l'appli **DekuLeaf** (APK + scripts d'installation pour Chromebook), avec leurs mises a jour. Il ne contient **rien du jeu original** : ni ISO, ni fichiers de Nintendo.
 
 > [!NOTE]
 > Projet de fan, non officiel, sans lien avec Nintendo, a usage prive. Il faut posseder sa propre copie du jeu (version US, `GZLE01`).
+
+## Telecharger
+
+Choisis ta plateforme (toujours la derniere version) :
+
+| Plateforme | Telechargement | Installation |
+|---|---|---|
+| 🪟 **Windows** (PC 64 bits) | [`WW-Online-win-x64.zip`](https://github.com/lepauleond-eng/dekuleaf-maj/releases/latest/download/WW-Online-win-x64.zip) | [Jouer sur Windows](#jouer-sur-windows) |
+| 🤖 **Android** (telephone) | [`DekuLeaf.apk`](https://github.com/lepauleond-eng/dekuleaf-maj/releases/latest/download/DekuLeaf.apk) | [Sur un telephone](#sur-un-telephone-android) |
+| 💻 **Chromebook** | [`DekuLeaf.apk`](https://github.com/lepauleond-eng/dekuleaf-maj/releases/latest/download/DekuLeaf.apk) + [`installer-dekuleaf.sh`](https://github.com/lepauleond-eng/dekuleaf-maj/releases/latest/download/installer-dekuleaf.sh) | [Sur un Chromebook](#sur-un-chromebook) |
+
+Les joueurs Windows, Android et Chromebook peuvent jouer ensemble dans la meme salle.
 
 ---
 
@@ -26,6 +38,8 @@ Ce depot sert a **distribuer les mises a jour** de DekuLeaf (APK + scripts d'ins
 
 - [Ce que fait WW-Online](#ce-que-fait-ww-online)
 - [Comment ca marche](#comment-ca-marche)
+- [Telecharger](#telecharger)
+- [Jouer sur Windows](#jouer-sur-windows)
 - [Installer DekuLeaf](#installer-dekuleaf)
 - [Mettre a jour](#mettre-a-jour)
 - [Commandes utiles en jeu](#commandes-utiles-en-jeu)
@@ -75,6 +89,18 @@ flowchart LR
 - **Launcher** : lance le jeu, gere la salle, les joueurs, les reglages et les mises a jour.
 - **Serveur** : heberge depuis le launcher avec « Host a room ».
 - **DekuLeaf** : launcher + jeu reunis dans un APK, pour ARM64 (telephones) et x86_64 (Chromebooks Intel).
+
+## Jouer sur Windows
+
+1. Telecharge [`WW-Online-win-x64.zip`](https://github.com/lepauleond-eng/dekuleaf-maj/releases/latest/download/WW-Online-win-x64.zip) (environ 113 Mo).
+2. Clic droit sur le zip > **Extraire tout**, dans un dossier de ton choix (pas besoin d'installer .NET : tout est inclus).
+3. Double-clic sur **`WW-Online\WWOnline.Client.exe`**. Si Windows affiche « Windows a protege votre ordinateur », clique sur **Informations complementaires** puis **Executer quand meme** (l'appli n'est pas signee).
+4. Au premier lancement, l'assistant demande **ton image disque** du jeu (GameCube, USA, `GZLE01`), faite a partir de ton propre disque. Elle n'est pas fournie ici.
+5. Pour jouer : rejoins la salle de l'hote avec son invitation, ou clique sur **Host a room** pour heberger (port 6969).
+
+Mettre a jour : retelecharge le zip de la [derniere version](https://github.com/lepauleond-eng/dekuleaf-maj/releases/latest), puis extrais-le a la place de l'ancien dossier.
+
+Reglages du jeu (graphismes, touches, manette) : `F1` en jeu, ou les reglages du launcher.
 
 ## Installer DekuLeaf
 
@@ -135,6 +161,7 @@ La touche de secours fait d'abord avancer les personnages bloques ; une deuxieme
 
 | Fichier (dans chaque [version](https://github.com/lepauleond-eng/dekuleaf-maj/releases)) | Role |
 |---|---|
+| `WW-Online-win-x64.zip` | La version Windows portable (launcher + jeu natif + serveur), sans fichier du jeu |
 | `DekuLeaf.apk` | L'appli (launcher + jeu), ARM64 et x86_64 |
 | `installer-dekuleaf.sh` | Installe l'APK sur un Chromebook via ADB et cree l'icone de mise a jour |
 | `maj-dekuleaf.sh` | Telecharge la derniere version (GitHub, sinon le serveur de l'hote) et l'installe |
